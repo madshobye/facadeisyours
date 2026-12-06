@@ -2,12 +2,15 @@
 'use strict';
 const PREFIX='illutron-facade-dmx112-gd32f307-4universe-7c92e6b4a8134f60a9d2';
 const EFFECTS=[
- {name:'Solid',id:9,icon:'<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>'},
+ {name:'Solid',id:9,icon:'<circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/>'},
  {name:'Flow',id:1,icon:'<path d="M3 6q3-3 6 0t6 0t6 0M3 12q3-3 6 0t6 0t6 0M3 18q3-3 6 0t6 0t6 0"/>'},
  {name:'Fire',id:0,icon:'<path d="M13 3c1 5 6 7 6 12a7 7 0 0 1-14 0c0-2 1-4 3-6 0 3 2 4 3 4 2-3 2-6 2-10Z"/>'},
  {name:'Chase',id:2,icon:'<path d="m12 5 7 7-7 7M4 5l7 7-7 7"/>'},
  {name:'Sparkle',id:5,icon:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/>'},
- {name:'Pulse',id:4,icon:'<path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/>'}
+ {name:'Pulse',id:4,icon:'<path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/>'},
+ {name:'Rainbow',id:3,icon:'<path d="M3 20v-3a9 9 0 0 1 18 0v3M6 20v-3a6 6 0 0 1 12 0v3M9 20v-3a3 3 0 0 1 6 0v3"/>'},
+ {name:'Lightning',id:7,icon:'<path d="m14 2-9 12h6l-1 8 9-12h-6Z"/>'},
+ {name:'Moving Gradient',id:8,icon:'<path d="M4 5v14" opacity=".25"/><path d="M8 5v14" opacity=".5"/><path d="M12 5v14" opacity=".75"/><path d="M16 5v14m3-10 3 3-3 3"/>'}
 ];
 let selectedEffect=9,automatic=false;
 const $=id=>document.getElementById(id);
@@ -64,7 +67,7 @@ function connection(){
  document.querySelector('.connection').classList.toggle('online',live);
  $('connection').textContent=live?'':client?.connected?'Waiting for facade':'Not connected';
  document.querySelector('.connection').setAttribute('aria-label',live?'Connected':client?.connected?'Waiting for facade':'Not connected');
- $('mode').textContent=artist()?'An artist is performing. Your controls will return afterwards.':custom?'A live animation is playing. Your controls will return when it ends.':!live?'Waiting for the facade.':automatic?'Sunset schedule is on. Choose a colour or mode to make it yours.':'';
+ $('mode').textContent=artist()?'An artist is performing. Your controls will return afterwards.':custom?'A live animation is playing. Your controls will return when it ends.':!live?'Waiting for the facade.':'';
 }
 function effectUI(){
  const supported=EFFECTS.some(effect=>effect.id===selectedEffect);

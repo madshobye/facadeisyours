@@ -57,7 +57,7 @@ header{flex:none}
 #effects{flex:none;gap:8px}
 button{min-height:clamp(54px,9dvh,76px);padding:8px 4px}
 .energy,.brightness{flex:none;margin:0}
-input[type=range]{margin-top:8px}
+input[type=range]{margin-top:2px}
 .note{flex:none;min-height:0;margin:0;font-size:11px}
 @media(max-height:600px){
  main{gap:8px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
