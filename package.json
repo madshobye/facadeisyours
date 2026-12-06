@@ -1,0 +1,12 @@
+{
+  "name": "facadeisyours",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "qr": "node public/build-qr.mjs",
+    "test": "python3 tests/run.py && node --test tests/artist.test.mjs"
+  },
+  "devDependencies": {
+    "@zxing/library": "0.21.3"
+  }
+}
